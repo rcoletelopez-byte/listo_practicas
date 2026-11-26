@@ -18,11 +18,13 @@ def test_index_shows_tasks_link_to_logged_users(logged_client):
 
     assert "Mis tareas" in html
 
+
 def test_about_page(client):
     response = client.get("/about")
 
     assert response.status_code == 200
     assert "Acerca de Listo" in response.get_data(as_text=True)
+
 
 def test_hello_in_the_path(client):
     assert client.get("/hello/Marta").get_data(as_text=True) == "Hola, Marta"
